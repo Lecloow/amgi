@@ -162,7 +162,7 @@ struct SyncSettingsView: View {
             }
         }
         .padding(.top, AmgiSpacing.lg)
-        SettingsFootnote(KeychainHelper.migrationNotice ?? L("Amgi works offline. To sync across devices, add a compatible server you’re authorized to use."))
+        SettingsFootnote(L("Amgi works offline. To sync across devices, add a compatible server you’re authorized to use."))
     }
 }
 

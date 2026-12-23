@@ -52,9 +52,6 @@ public struct WatchLoginView: View {
     }
     private var loginFieldsView: some View {
         VStack {
-            if let notice = KeychainHelper.migrationNotice {
-                Text(notice).font(.caption2)
-            }
             TextField(L("Server URL"), text: $endpoint)
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)

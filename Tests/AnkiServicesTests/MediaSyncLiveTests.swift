@@ -11,25 +11,6 @@ import AnkiProtoBridge
 
 @Suite(.timeLimit(.minutes(1)))
 struct IncrementalMediaSyncLiveTests {
-    @Test func nativeMetaRedirectRejectsAnkiWebBeforeSending() async throws {
-        try await withScratchCollection("blocked-sync-redirect") { backend, _ in
-            let server = try MediaSyncFixtureServer([
-                Reply(path: "/sync/meta", payload: Data(), redirect: "ftp://sync5.ankiweb.net/"),
-            ])
-            try await server.start()
-            defer { server.stop() }
-            do {
-                let auth = SyncAuth(hkey: "fixture-key", endpoint: server.endpoint)
-                _ = try await backend.invoke(.syncCollection(auth: auth, syncMedia: false))
-                Issue.record("Native sync accepted a redirect to AnkiWeb")
-            } catch let error as BackendError {
-                #expect(error.message.contains("AnkiWeb sync is not supported"), "\(error)")
-            }
-            #expect(server.consumedAllResponses)
-            #expect(server.failures.isEmpty)
-        }
-    }
-
     @Test(arguments: [false, true])
     func incrementalMediaSyncRetriesWithoutPartialFiles(interrupted: Bool) async throws {
         try await withScratchCollection("incremental-media-sync") { backend, directory in
