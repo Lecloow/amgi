@@ -186,7 +186,7 @@ struct SyncSheetContent: View {
                 .foregroundStyle(palette.textSecondary)
             Text("No Server Configured", bundle: .module)
                 .amgiFont(.sectionHeading)
-            Text(KeychainHelper.migrationNotice ?? L("Set up a sync server to keep your collection in sync across devices."))
+            Text(L("Set up a sync server to keep your collection in sync across devices."))
                 .amgiFont(.caption)
                 .foregroundStyle(palette.textSecondary)
                 .multilineTextAlignment(.center)

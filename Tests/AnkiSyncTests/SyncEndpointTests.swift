@@ -61,8 +61,9 @@ import Testing
         "ankiweb.net", "https://SYNC.AnkiWeb.NET.:443/", "https://sync5.ankiweb.net/sync/",
         "https://sync%2Eankiweb.net/", "https://sync.ankiweb.net./path?server=example.com",
     ])
-    func rejectsAnkiWebAndItsShards(_ raw: String) {
-        #expect(throws: SyncEndpoint.ValidationError.self) { try SyncEndpoint.normalized(raw) }
+    func acceptsAnkiWebAndItsShards(_ raw: String) throws {
+        let expected = raw == "ankiweb.net" ? "https://ankiweb.net" : raw
+        #expect(try SyncEndpoint.normalized(raw) == expected)
     }
 
     @Test(arguments: ["https://notankiweb.net/", "https://ankiweb.net.example/", "https://sync.example/ankiweb.net"])
