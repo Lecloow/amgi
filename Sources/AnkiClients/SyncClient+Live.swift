@@ -127,7 +127,7 @@ extension SyncClient: DependencyKey {
             throw SyncError(message: "Merge failed during backup: \(error.localizedDescription)")
         }
 
-        func wrap(_ stage: String, _ work: () async throws -> Void) async throws {
+        nonisolated(nonsending) func wrap(_ stage: String, _ work: () async throws -> Void) async throws {
             do {
                 try Task.checkCancellation()
                 try await work()
