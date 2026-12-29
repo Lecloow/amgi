@@ -79,7 +79,11 @@ let project = AmgiModule.project(
                 .external(name: "DependenciesMacros"),
                 .external(name: "Logging"),
             ],
-            watchOS: true
+            watchOS: true,
+            baseSettings: [
+                // Force-load expects this static framework in BUILT_PRODUCTS_DIR during archives.
+                "DEPLOYMENT_LOCATION": "NO",
+            ]
         ),
         AmgiModule.target(
             "AnkiSync",
