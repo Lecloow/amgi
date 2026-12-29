@@ -2,7 +2,13 @@ import Foundation
 import ProjectDescription
 
 extension AmgiModule {
-    static func swiftSettings(package: String, cxx: Bool, unsafeBoundary: Bool, resources: Bool) -> Settings {
+    static func swiftSettings(
+        package: String,
+        cxx: Bool,
+        unsafeBoundary: Bool,
+        resources: Bool,
+        baseSettings: SettingsDictionary = [:]
+    ) -> Settings {
         var flags = swiftLanguageFlags(package: package, unsafeBoundary: unsafeBoundary)
         var base: SettingsDictionary = ["SWIFT_VERSION": "6.0"]
 
@@ -20,6 +26,7 @@ extension AmgiModule {
             base["CLANG_CXX_LIBRARY"] = "libc++"
         }
         base["OTHER_SWIFT_FLAGS"] = .string(flags)
+        base.merge(baseSettings) { _, override in override }
 
         return .settings(
             base: base,
