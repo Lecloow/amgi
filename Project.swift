@@ -81,8 +81,9 @@ let project = AmgiModule.project(
             ],
             watchOS: true,
             baseSettings: [
-                // Force-load expects this static framework in BUILT_PRODUCTS_DIR during archives.
+                // Keep the force-loaded static framework in BUILT_PRODUCTS_DIR during archives.
                 "DEPLOYMENT_LOCATION": "NO",
+                "SKIP_INSTALL": "NO",
             ]
         ),
         AmgiModule.target(
